@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineEats - Book Movies & Order Food</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-film"></i>
+                CineEats
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#movies">Movies</a></li>
+                <li><a href="#theaters">Theaters</a></li>
+                <li><a href="#food">Food</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#" class="btn-secondary" onclick="openModal('loginModal')">Login</a>
+                <a href="#" class="btn-primary" onclick="openModal('signupModal')">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>Book Movies & Order Food</h1>
+            <p>Experience cinema like never before with seamless booking and delicious food delivery</p>
+            <div class="search-bar">
+                <input type="text" placeholder="Search movies, theaters, or food..." id="searchInput">
+                <button class="search-btn" onclick="performSearch()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Movies Section -->
+    <section id="movies" class="movies-section">
+        <div class="container">
+            <h2>Now Showing</h2>
+            <div class="movies-grid" id="moviesGrid">
+                <!-- Movies will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Theaters Section -->
+    <section id="theaters" class="theaters-section">
+        <div class="container">
+            <h2>Premium Theaters</h2>
+            <div class="theaters-grid" id="theatersGrid">
+                <!-- Theaters will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Section -->
+    <section id="food" class="food-section">
+        <div class="container">
+            <h2>Delicious Food Menu</h2>
+            <div class="food-categories">
+                <button class="category-btn active" onclick="filterFood('all')">All</button>
+                <button class="category-btn" onclick="filterFood('snacks')">Snacks</button>
+                <button class="category-btn" onclick="filterFood('beverages')">Beverages</button>
+                <button class="category-btn" onclick="filterFood('meals')">Meals</button>
+                <button class="category-btn" onclick="filterFood('desserts')">Desserts</button>
+            </div>
+            <div class="food-grid" id="foodGrid">
+                <!-- Food items will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CineEats</h3>
+                    <p>Your ultimate destination for movie bookings and food delivery. Experience entertainment like never before.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#movies">Movies</a></li>
+                        <li><a href="#theaters">Theaters</a></li>
+                        <li><a href="#food">Food Menu</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CineEats. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login to CineEats</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            <h2>Join CineEats</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPhone">Phone Number</label>
+                    <input type="tel" id="signupPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Movie Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('bookingModal')">&times;</span>
+            <h2 id="bookingTitle">Book Movie Tickets</h2>
+            
+            <!-- Booking Steps -->
+            <div class="booking-steps">
+                <div class="step active" data-step="1">
+                    <i class="fas fa-calendar"></i>
+                    <span>Select Show</span>
+                </div>
+                <div class="step" data-step="2">
+                    <i class="fas fa-chair"></i>
+                    <span>Choose Seats</span>
+                </div>
+                <div class="step" data-step="3">
+                    <i class="fas fa-utensils"></i>
+                    <span>Add Food</span>
+                </div>
+                <div class="step" data-step="4">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payment</span>
+                </div>
+            </div>
+
+            <!-- Step 1: Show Selection -->
+            <div id="step1" class="booking-step">
+                <h3>Select Show Time</h3>
+                <div id="showTimes">
+                    <!-- Show times will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Step 2: Seat Selection -->
+            <div id="step2" class="booking-step hidden">
+                <h3>Choose Your Seats</h3>
+                <div class="seat-legend">
+                    <div class="legend-item">
+                        <div class="legend-seat available"></div>
+                        <span>Available</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-seat selected"></div>
+                        <span>Selected</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-seat occupied"></div>
+                        <span>Occupied</span>
+                    </div>
+                </div>
+                <div class="seat-map" id="seatMap">
+                    <!-- Seats will be generated dynamically -->
+                </div>
+                <div class="text-center mt-3">
+                    <p>Selected Seats: <span id="selectedSeats">None</span></p>
+                    <p>Total: ₹<span id="ticketTotal">0</span></p>
+                </div>
+            </div>
+
+            <!-- Step 3: Food Selection -->
+            <div id="step3" class="booking-step hidden">
+                <h3>Add Food & Beverages</h3>
+                <div id="foodMenu">
+                    <!-- Food menu will be loaded dynamically -->
+                </div>
+                <div class="cart-summary">
+                    <h4>Your Order</h4>
+                    <div id="cartItems"></div>
+                    <div class="cart-total">
+                        Food Total: ₹<span id="foodTotal">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Payment -->
+            <div id="step4" class="booking-step hidden">
+                <h3>Payment Details</h3>
+                <div class="booking-summary">
+                    <h4>Booking Summary</h4>
+                    <div id="bookingSummary"></div>
+                    <div class="cart-total">
+                        Grand Total: ₹<span id="grandTotal">0</span>
+                    </div>
+                </div>
+                <form id="paymentForm">
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expiryDate">Expiry Date</label>
+                        <input type="text" id="expiryDate" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" placeholder="123" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardName">Cardholder Name</label>
+                        <input type="text" id="cardName" required>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="booking-navigation mt-3">
+                <button id="prevBtn" class="btn-secondary hidden" onclick="previousStep()">Previous</button>
+                <button id="nextBtn" class="btn-primary" onclick="nextStep()">Next</button>
+                <button id="payBtn" class="btn-primary hidden" onclick="processPayment()">Pay Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
